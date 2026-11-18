@@ -200,8 +200,8 @@ def test_city_intro_plays_once_per_session_and_never_for_reduced_motion(browser,
     ctx = browser.new_context(reduced_motion="no-preference")
     page = ctx.new_page()
     page.goto(base_url + "/")
-    expect(page.locator("#hcity")).to_have_class(re.compile(r"\bintro\b"))
-    expect(page.locator("h1")).to_be_visible()  # the text never waits for the intro
+    expect(page.locator("#hcity")).to_have_class(re.compile(r"\bintro\b"), timeout=8000)  # starts once the loading screen lifts
+    expect(page.locator("h1")).to_be_visible()
     expect(page.locator("#hcity")).not_to_have_class(re.compile(r"\bintro\b"), timeout=4000)
     page.reload()
     expect(page.locator("#hcity")).not_to_have_class(re.compile(r"\bintro\b"))
@@ -228,4 +228,31 @@ def test_scroll_reveals_show_content_and_respect_reduced_motion(browser, base_ur
     page.goto(base_url + "/")
     expect(page.locator("html")).not_to_have_class(re.compile(r"\brv\b"))
     expect(page.locator("[data-rv]")).to_have_count(0)
+    ctx.close()
+
+
+def test_loading_screen_shows_once_per_session_and_lifts(browser, base_url):
+    ctx = browser.new_context(reduced_motion="no-preference")
+    page = ctx.new_page()
+    page.goto(base_url + "/soundyaad", wait_until="domcontentloaded")
+    expect(page.locator("html")).to_have_class(re.compile(r"\bloading\b"))
+    expect(page.locator("#loader .ld-disc svg")).to_be_visible()
+    expect(page.locator("#loader")).to_have_count(0, timeout=8000)  # lifts once the page has loaded
+    expect(page.locator("html")).not_to_have_class(re.compile(r"\bloading\b|\bld-lock\b"))
+    page.goto(base_url + "/")
+    expect(page.locator("html")).not_to_have_class(re.compile(r"\bloading\b"))  # once per session
+    ctx.close()
+
+
+def test_loading_screen_can_be_skipped_and_is_off_for_reduced_motion(browser, base_url):
+    ctx = browser.new_context(reduced_motion="no-preference")
+    page = ctx.new_page()
+    page.goto(base_url + "/", wait_until="domcontentloaded")
+    page.locator("#loader").click()
+    expect(page.locator("#loader")).to_have_count(0, timeout=2000)
+    ctx.close()
+    ctx = browser.new_context(reduced_motion="reduce")
+    page = ctx.new_page()
+    page.goto(base_url + "/")
+    expect(page.locator("html")).not_to_have_class(re.compile(r"\bloading\b"))
     ctx.close()

@@ -492,6 +492,9 @@ document.querySelectorAll(".arx").forEach(el=>{
 });
 // first visit this session: the city lights up out of the fog (the text beside it is readable from the start)
 (()=>{let seen=true;try{seen=!!sessionStorage.getItem("ow-intro");sessionStorage.setItem("ow-intro","1")}catch(_){}
-  if(seen||RM.matches)return;hcity.classList.add("intro");setTimeout(()=>hcity.classList.remove("intro"),2600)})();
+  if(seen||RM.matches)return;
+  const play=()=>{hcity.classList.add("intro");setTimeout(()=>hcity.classList.remove("intro"),2600)};
+  // behind the loading screen, wait until it lifts so the city lights up in view
+  if(document.documentElement.classList.contains("loading"))addEventListener("ow:ready",play,{once:true});else play()})();
 buildLabels();themeLabel();select(sel);
 })();

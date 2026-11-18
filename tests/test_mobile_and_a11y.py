@@ -125,7 +125,7 @@ CONTRAST_JS = r"""() => {
 @pytest.mark.parametrize("scheme", ["light", "dark"])
 @pytest.mark.parametrize("path", PAGES)
 def test_text_contrast_meets_wcag_aa(browser, base_url, scheme, path):
-    ctx = browser.new_context(color_scheme=scheme, viewport={"width": 1440, "height": 900})
+    ctx = browser.new_context(color_scheme=scheme, viewport={"width": 1440, "height": 900}, reduced_motion="reduce")  # no loading screen
     page = ctx.new_page()
     page.goto(base_url + path)
     page.wait_for_timeout(300)
