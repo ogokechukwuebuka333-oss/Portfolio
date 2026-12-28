@@ -9,7 +9,7 @@ const P=[
  {id:"dnt",title:"Product designer",code:"DN-03",name:"Dataset Nexus Tech",short:"Dataset Nexus",sector:"Edtech · Learning platform",hue:176,x:10.3,y:0.8,w:2.2,d:2,h:3,status:"Case study",tone:"good",stage:3,build:{f:.5,crane:[12.7,3.25]},pinUp:44,page:"/activation-rescue",
   metric:["Sign-up","15+ fields → short form"],role:"Product designer",
   summary:"A learning platform where new learners waited days for a sales-led onboarding. I redesigned it into self-service with instant access, and I lead the design team's critiques.",
-  items:[["Self-service onboarding","UX"],["Short sign-up, Google and Apple","UX"],["Design system","Systems"],["Discovery: a new learner segment","Research"]],tags:"edtech onboarding activation sign-up design system critique"},
+  items:[["Self-service onboarding","UX"],["Short sign-up form","UX"],["Design system","Systems"],["Discovery: a new learner segment","Research"]],tags:"edtech onboarding activation sign-up design system critique"},
  {id:"myestate",title:"Team lead",code:"ME-04",name:"MyEstates",sector:"Proptech · Estate management",hue:150,x:7.6,y:2.4,w:1.8,d:1.9,h:2.6,status:"Case study",tone:"good",stage:4,build:{f:.55,crane:[7.25,2.05]},pinUp:-16,page:"/myestate",
   metric:["Roles","5 kinds of user"],role:"Team lead at Dataset Nexus Tech",
   summary:"Estate management for gated communities: estates register and get approved, committees bill and enforce dues, and residents pay and keep a permanent record.",
