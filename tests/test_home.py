@@ -13,7 +13,7 @@ def test_loads_with_hero(home):
     expect(home.locator(".who .nm")).to_have_text("Chukwuebuka Ogoke")
     expect(home.locator("h1:visible")).to_have_count(1)  # the hidden case study page has its own h1
     expect(home.locator("h1:visible")).to_have_text("I turn complex product problems into clear, usable experiences.")
-    expect(home.locator(".who .rl")).to_have_text("Product Designer · AI-powered products · Complex workflows")
+    expect(home.locator(".who .rl")).to_have_text("Product designer for AI-powered products and complex workflows")
 
 
 def test_link_preview_tags(home, base_url):

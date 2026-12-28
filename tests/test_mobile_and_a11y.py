@@ -154,3 +154,35 @@ def test_phone_escrow_states_sit_above_their_screen(phone, base_url):
     screen = phone.locator(".esx-phone").bounding_box()
     assert screen["y"] < 812 and screen["y"] + 40 > tab.bounding_box()["y"], "the screen a state controls is visible right after tapping"
     expect(phone.locator(".esx-text h3")).to_have_text("Disputed")
+
+
+def test_phone_menu_opens_the_section_links(phone, base_url):
+    phone.goto(base_url + "/")
+    menu, nav = phone.locator("#menu"), phone.locator(".nav")
+    expect(menu).to_have_attribute("aria-expanded", "false")
+    menu.tap()
+    expect(menu).to_have_attribute("aria-expanded", "true")
+    expect(nav.locator("a")).to_have_count(4)
+    expect(nav).to_be_visible()
+    phone.keyboard.press("Escape")
+    expect(nav).to_be_hidden()
+    menu.tap()
+    nav.locator('a[href="#about"]').tap()
+    expect(nav).to_be_hidden()
+    expect(phone.locator("#aboutTitle")).to_be_in_viewport()
+
+
+@pytest.mark.parametrize("path", PAGES + ["/404.html"])
+def test_phone_controls_are_44px_tall(phone, base_url, path):
+    phone.goto(base_url + path)
+    small = phone.evaluate("""() => [...document.querySelectorAll('a,button')].filter(e => e.checkVisibility() && !e.closest('[aria-hidden=true]')).map(e => {
+      const after = getComputedStyle(e, '::after'), hit = after.content !== 'none' && after.position === 'absolute' ? parseFloat(after.height) : 0;
+      return [e.textContent.trim().slice(0, 30), Math.max(e.getBoundingClientRect().height, hit)] }).filter(([, h]) => h < 43.5)""")
+    assert small == [], small
+
+
+def test_not_found_page_leads_back(page, base_url):
+    page.goto(base_url + "/404.html")
+    expect(page.locator("h1")).to_have_text("Nothing is built on this plot")
+    page.click("text=Go to the home page")
+    expect(page.locator("#introTitle")).to_be_visible()

@@ -225,7 +225,7 @@ def test_escrow_state_explorer(case):
     tabs.nth(3).scroll_into_view_if_needed()
     tabs.nth(3).click()
     expect(case.locator("#cs-escrow .esx-text h3")).to_have_text("Disputed")
-    expect(case.locator("#cs-escrow .esx-k")).to_have_text("State 4 of 6 · Conflict")
+    expect(case.locator("#cs-escrow .esx-k")).to_have_text("State 4 of 6: Conflict")
     expect(case.locator("#cs-escrow .esx-phone img.on")).to_have_attribute("src", "ba/dispute.jpg")
     expect(case.locator("#esxPanel")).to_have_attribute("aria-labelledby", "esx-t3")
     # keyboard: arrows move between states, Home/End jump

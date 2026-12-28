@@ -37,7 +37,7 @@ document.querySelectorAll(".cs .esx").forEach(root=>{
   const S=JSON.parse(root.dataset.states), tabs=[...root.querySelectorAll('[role="tab"]')], imgs=[...root.querySelectorAll(".esx-phone img")];
   const k=root.querySelector(".esx-k"), h=root.querySelector(".esx-text h3"), p=root.querySelector(".esx-text p"), panel=root.querySelector('[role="tabpanel"]');
   function pick(i,focus){tabs.forEach((t,j)=>{t.setAttribute("aria-selected",j===i);t.tabIndex=j===i?0:-1});tabs[i].scrollIntoView({block:"nearest",inline:"nearest",behavior:RM.matches?"instant":"smooth"});imgs.forEach((im,j)=>{im.classList.toggle("on",j===i);if(j===i)im.loading="eager"});
-    k.className="esx-k "+S[i].c;k.textContent=`State ${i+1} of ${S.length} · ${S[i].l}`;h.textContent=S[i].n;p.textContent=S[i].d;panel.setAttribute("aria-labelledby",tabs[i].id);if(focus)tabs[i].focus()}
+    k.className="esx-k "+S[i].c;k.textContent=`State ${i+1} of ${S.length}: ${S[i].l}`;h.textContent=S[i].n;p.textContent=S[i].d;panel.setAttribute("aria-labelledby",tabs[i].id);if(focus)tabs[i].focus()}
   tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(e.key==="Home"||e.key==="End"){e.preventDefault();pick(e.key==="Home"?0:tabs.length-1,true)}else if(d){e.preventDefault();pick((i+d+tabs.length)%tabs.length,true)}}});
 });
 

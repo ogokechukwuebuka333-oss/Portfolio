@@ -2,27 +2,27 @@
 const STAGES=["Discover","Define","Design","Test","Handoff"];
 const TYPE={Research:["R","var(--violet-soft)","var(--violet)"],UX:["UX","var(--accent-soft)","var(--accent)"],Visual:["V","var(--warn-soft)","var(--warn)"],Docs:["D","var(--good-soft)","var(--good)"],Systems:["S","var(--accent-soft)","var(--accent)"]};
 const P=[
- {id:"betalmighty",title:"Product designer",code:"BA-01",name:"BetAlmighty",sector:"Fintech · Betting",hue:218,x:1,y:1,w:3,d:3,h:4,status:"Case study",tone:"good",stage:5,page:"/betalmighty",pinUp:-18,
-  metric:["Screens","135"],role:"Product designer · mobile app",
+ {id:"betalmighty",title:"Product designer",code:"BA-01",name:"BetAlmighty",sector:"Fintech and betting",hue:218,x:1,y:1,w:3,d:3,h:4,status:"Case study",tone:"good",stage:5,page:"/betalmighty",pinUp:-18,
+  metric:["Screens","135"],role:"Product designer, mobile app",
   summary:"A Nigerian betting app where friends stake against each other and the money waits in escrow. I designed the mobile app end to end: betting, escrow, wallet, lottery, community and responsible gambling.",
   items:[["135-screen mobile app","UX"],["Escrow state system","Systems"],["Responsible gambling tools","UX"],["Wallet: bank, card, crypto","UX"],["Design tokens","Visual"]],tags:"fintech betting escrow lottery wallet ios android web responsible gambling"},
- {id:"dnt",title:"Product designer",code:"DN-03",name:"Dataset Nexus Tech",short:"Dataset Nexus",sector:"Edtech · Learning platform",hue:176,x:10.3,y:0.8,w:2.2,d:2,h:3,status:"Case study",tone:"good",stage:3,build:{f:.5,crane:[12.7,3.25]},pinUp:44,page:"/activation-rescue",
+ {id:"dnt",title:"Product designer",code:"DN-03",name:"Dataset Nexus Tech",short:"Dataset Nexus",sector:"Edtech, a learning platform",hue:176,x:10.3,y:0.8,w:2.2,d:2,h:3,status:"Case study",tone:"good",stage:3,build:{f:.5,crane:[12.7,3.25]},pinUp:44,page:"/activation-rescue",
   metric:["Sign-up","15+ fields → short form"],role:"Product designer",
   summary:"A learning platform where new learners waited days for a sales-led onboarding. I redesigned it into self-service with instant access, and I lead the design team's critiques.",
   items:[["Self-service onboarding","UX"],["Short sign-up form","UX"],["Design system","Systems"],["Discovery: a new learner segment","Research"]],tags:"edtech onboarding activation sign-up design system critique"},
- {id:"myestate",title:"Team lead",code:"ME-04",name:"MyEstates",sector:"Proptech · Estate management",hue:150,x:7.6,y:2.4,w:1.8,d:1.9,h:2.6,status:"Case study",tone:"good",stage:4,build:{f:.55,crane:[7.25,2.05]},pinUp:-16,page:"/myestate",
+ {id:"myestate",title:"Team lead",code:"ME-04",name:"MyEstates",sector:"Proptech, estate management",hue:150,x:7.6,y:2.4,w:1.8,d:1.9,h:2.6,status:"Case study",tone:"good",stage:4,build:{f:.55,crane:[7.25,2.05]},pinUp:-16,page:"/myestate",
   metric:["Roles","5 kinds of user"],role:"Team lead at Dataset Nexus Tech",
   summary:"Estate management for gated communities: estates register and get approved, committees bill and enforce dues, and residents pay and keep a permanent record.",
   items:[["Role and permission map","Systems"],["Resident app flows","UX"],["Payment and failure states","UX"]],tags:"proptech estate residents dues payments roles permissions"},
- {id:"hassanah",hidden:true,title:"Brand strategist",code:"HS-07",name:"Hassanah Shonibare",short:"Hassanah",sector:"Fashion · Brand identity",hue:36,x:7.6,y:2.4,w:1.8,d:1.9,h:2.6,status:"In progress",tone:"warn",stage:1,build:{f:.3,crane:[7.25,2.05]},
+ {id:"hassanah",hidden:true,title:"Brand strategist",code:"HS-07",name:"Hassanah Shonibare",short:"Hassanah",sector:"Fashion brand identity",hue:36,x:7.6,y:2.4,w:1.8,d:1.9,h:2.6,status:"In progress",tone:"warn",stage:1,build:{f:.3,crane:[7.25,2.05]},
   metric:["Archetype","Creator + Outlaw"],role:"Brand strategy and identity",
   summary:"Brand identity exploration for a Nigerian creative fashion house: archetype framing, positioning language and visual direction.",
   items:[["Archetype framing","Research"],["Positioning language","Docs"],["Visual identity direction","Visual"]],tags:"fashion brand identity strategy"},
- {id:"soundyaad",title:"Co-founder and Head of Marketing",code:"SY-02",name:"Soundyaad",sector:"Music-tech · Artist platform",hue:6,x:1,y:8,w:2,d:2,h:3.4,status:"Case study",tone:"good",stage:4,build:{f:.65,crane:[.45,7.45]},page:"/soundyaad",
+ {id:"soundyaad",title:"Co-founder and Head of Marketing",code:"SY-02",name:"Soundyaad",sector:"Music tech, an artist platform",hue:6,x:1,y:8,w:2,d:2,h:3.4,status:"Case study",tone:"good",stage:4,build:{f:.65,crane:[.45,7.45]},page:"/soundyaad",
   metric:["Focus","Feature adoption"],role:"Co-founder and Head of Marketing",nondesign:true,
   summary:"A platform for independent African artists. Artists signed up but few started, so I diagnosed why, fixed how we measure it and set out what should change.",
   items:[["Activation diagnosis","Research"],["Metric definitions","Docs"],["Segmented onboarding messages","UX"],["Explainer videos","Visual"]],tags:"music artists retention adoption"},
- {id:"hq",title:"Product designer",code:"HQ",name:"Studio HQ",sector:"About · Contact",hue:222,x:8.3,y:8.4,w:1.7,d:1.2,h:1.5,hq:true,tags:"about contact skills hire"}
+ {id:"hq",title:"Product designer",code:"HQ",name:"Studio HQ",sector:"About and contact",hue:222,x:8.3,y:8.4,w:1.7,d:1.2,h:1.5,hq:true,tags:"about contact skills hire"}
 ].filter(p=>!p.hidden); // hidden projects stay in the data but leave the city and the cards
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const N=13, TW=64, TH=32, HZ=26;
@@ -392,19 +392,19 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function panel(){
   const p=byId[sel], el=document.getElementById("panel");
   if(p.hq){
-    el.innerHTML=`<div class="ph"><div><span class="eyebrow">HQ · About</span><h2>Chukwuebuka Ogoke</h2></div></div>
+    el.innerHTML=`<div class="ph"><div><h2>Chukwuebuka Ogoke</h2></div></div>
     <p class="sum">Product designer for AI-powered products and complex workflows. I turn complicated rules into clear flows, systems and screens, and I stay close to the people who use them.</p>
-    <div class="stats"><div><span>Focus</span><b class="rl">Complex workflows · AI-powered products</b></div><div><span>Ventures</span><b>Multi-venture</b></div></div>
+    <div class="stats"><div><span>Focus</span><b class="rl">Complex workflows and AI-powered products</b></div><div><span>Ventures</span><b>Multi-venture</b></div></div>
     <h3>Skills inventory <span>6 in stock</span></h3>
     <ul class="inv">${[["Product strategy","Research"],["UX flows and state mapping","UX"],["Design systems in Figma","Systems"],["PRDs and design scopes","Docs"],["Brand and visual identity","Visual"],["User research and retention","Research"]].map(inv).join("")}</ul>
     <div class="links"><button class="cta" type="button" data-mail aria-haspopup="menu" aria-expanded="false">Email me</button><a class="cta alt" href="#about">About me</a></div>`;
   } else {
-    el.innerHTML=`<div class="ph"><div><span class="eyebrow">${p.code} · ${esc(p.sector)}</span><h2>${esc(p.name)}</h2></div><span class="pill ${p.tone}">${p.status}</span></div>
+    el.innerHTML=`<div class="ph"><div><h2>${esc(p.name)}</h2><p class="sector">${esc(p.sector)}</p></div><span class="pill ${p.tone}">${p.status}</span></div>
     <p class="sum">${esc(p.summary)}</p>
     <div class="stats"><div><span>${p.metric[0]}</span><b>${esc(p.metric[1])}</b></div><div><span>My role</span><b class="rl">${esc(p.title)}</b></div></div>
     <h3>Deliverables <span>${p.items.length} items</span></h3>
     <ul class="inv">${p.items.map(inv).join("")}</ul>
-    <div class="role">Role · <b>${esc(p.role)}</b></div>
+    <div class="role">Role: <b>${esc(p.role)}</b></div>
     ${p.page?`<a class="cta" href="${p.page}">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`:`<div class="soon">Case study in progress</div>`}`;
   }
 }
@@ -430,9 +430,17 @@ ptoggle.onclick=()=>showPanel(document.getElementById("explorer").classList.cont
 function rememberOrigin(r){try{sessionStorage.setItem("ow-from",JSON.stringify({t:r.top,l:r.left,r:r.right,b:r.bottom,w:innerWidth,h:innerHeight,bg:getComputedStyle(document.body).backgroundColor}))}catch(_){}}
 document.addEventListener("click",e=>{const a=e.target.closest('a[href="/betalmighty"],a[href="/activation-rescue"],a[href="/myestate"],a[href="/soundyaad"]');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.button)rememberOrigin(a.getBoundingClientRect())});
 
+// phones: the section links open from a menu button
+const menuBtn=document.getElementById("menu"),nav=document.getElementById("nav");
+function setMenu(on){nav.classList.toggle("open",on);menuBtn.setAttribute("aria-expanded",on)}
+menuBtn.onclick=()=>setMenu(!nav.classList.contains("open"));
+nav.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+document.addEventListener("click",e=>{if(!e.target.closest("#nav,#menu"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){setMenu(false);menuBtn.focus()}});
+
 // theme
 const tb=document.getElementById("theme");
-function themeLabel(){const n=dark();tb.innerHTML=n?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Day`:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Night`}
+function themeLabel(){const n=dark();tb.innerHTML=n?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Day</span>`:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Night</span>`;document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=n?"#0E0F12":"#F3F1EC")}
 try{const saved=localStorage.getItem("ow-theme");if(saved)document.documentElement.setAttribute("data-theme",saved)}catch(_){}
 tb.onclick=()=>{const next=dark()?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("ow-theme",next)}catch(_){}};
 new MutationObserver(()=>{themeLabel();render()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
